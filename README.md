@@ -33,7 +33,7 @@ For complete instructions, open the README inside the zip (or the linked docs ab
 
 1. Download the zip for your host OS (Perl, Windows NT, FreeBSD 4.11, or Solaris).
 2. Copy the package files into the SoftCart `cgi-bin` directory.
-3. Edit `pnpsoftcart.cfg`: set `publisher-name` (PlugnPay username) and `publisher-email`. Use a **tab** between the key and the value (not spaces).
+3. Edit `pnpsoftcart.cfg`: set `publisher-name` (PlugnPay username), `publisher-password` (Remote Client Password from Merchant Admin), and `publisher-email`. Use a **tab** between each key and value (not spaces).
 4. In the store config (`scstore.cfg` by default), set `CCAuthProgram`, `CCAuthConfig`, and `CCAuthTemplate` to those files. Comment out any existing processor lines (for example CyberCash).
 
 - Quick install: [SoftCart_v5.0.x/INSTALL.txt](./SoftCart_v5.0.x/INSTALL.txt)
@@ -44,7 +44,7 @@ For complete instructions, open the README inside the zip (or the linked docs ab
 
 * SoftCart collects payment data on the storefront (increases PCI scope). HTTPS is required in production.
 * The CCAuth program posts an authorization to `https://pay1.plugnpay.com/payment/pnpremote.cgi`.
-* Configure `publisher-name` and `publisher-email` in `pnpsoftcart.cfg`. Optional fields include `app-level` (AVS) and email-suppression flags (`dontsndmail` / `dontsndanymail`).
+* Configure `publisher-name`, `publisher-password` (Remote Client Password), and `publisher-email` in `pnpsoftcart.cfg`. Optional fields include `app-level` (AVS) and email-suppression flags (`dontsndmail` / `dontsndanymail`).
 * Windows NT package: set `mode` to `debug` for gateway testing; comment it out for production.
 * Capture / void / refund are done in PlugnPay Merchant Admin when the gateway auth is auth-only.
 * Compatible with Mercantec SoftCart **5.0** (`scstore.cfg` / `CCAuth*` settings).
@@ -63,6 +63,13 @@ shopping-cart-SoftCart/
     softcart_5.0_solaris_api_module.zip
     src/                      # perl / winnt / freebsd / solaris
 ```
+
+### Running tests (Perl Remote API helper)
+
+```bash
+prove SoftCart_v5.0.x/t
+```
+
 
 ## Support
 

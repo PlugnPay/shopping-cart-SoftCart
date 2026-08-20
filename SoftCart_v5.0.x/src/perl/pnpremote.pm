@@ -3,8 +3,8 @@ $| = 1;
 
 package pnpremote;
 
-#  Package pnpremote.pm  Ver.  1.4  09/27/2001
-   my $version = "PERL.1.4";
+#  Package pnpremote.pm  Ver.  1.4.1  08/20/2026
+   my $version = "PERL.1.4.1";
 #                                                   
 #  Copyright Plug and Pay Technologies, Inc. 1999,2000,2001
 #  This software is for use by customers of         
@@ -29,6 +29,7 @@ package pnpremote;
 #  02/28/2001 modified to follow "strict" guidelines
 #  07/20/2001 removed local in new so pnpremote.cgi works correctly
 #  09/27/2001 modified to remove requirement for Net:SSLeay using LWP:UserAgent instead for performing SSL POST's
+#  08/20/2026 POST publisher-password (Remote Client Password) with publisher-name; drop broken Basic Auth
 
 
 ###################  IMPORTANT  ################################
@@ -210,6 +211,7 @@ sub gotocgi {
         && ($key ne "month-exp")
         && ($key ne "max")
         && ($key ne "pass")
+        && ($key ne "publisher-password")
         && ($key ne "$pnpremote::query{'FinalStatus'}-link")
         && ($key ne 'User-Agent')) {
       $output{$key} = $$query{$key};
@@ -284,11 +286,6 @@ sub formpost {
 
   my $req = new HTTP::Request POST => $addr;
   $req->content_type('application/x-www-form-urlencoded');
-
-  if (($output{'publisher-name'} ne "") && ($output{'publisher-password'} ne "")) {
-    $req->authorization_basic("$output{'publisher-name'}", "output{'publisher-password'}");
-  }
-
   $req->content($pairs);
 
   my $res = $ua->request($req);

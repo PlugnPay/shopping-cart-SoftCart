@@ -40,6 +40,7 @@ To Install:
    (do not use spaces). Set:
 
      publisher-name	<your PlugnPay username>
+     publisher-password	<Remote Client Password from Merchant Admin>
      publisher-email	<merchant confirmation email>
 
    Optional lines (uncomment as needed):

@@ -34,6 +34,7 @@ SoftCart invokes the CCAuth program with a tab-delimited order. `pnpsoftcart.tpl
 2. Place the package files in SoftCart `cgi-bin`.
 3. Edit `pnpsoftcart.cfg` with a text editor. Keys and values must be separated by a **tab**.
    - `publisher-name` → PlugnPay username
+   - `publisher-password` → Remote Client Password from PlugnPay Merchant Admin
    - `publisher-email` → merchant confirmation address
 4. Add (or replace) these lines in `scstore.cfg`, using tabs and the real path to `cgi-bin`:
 
@@ -47,6 +48,7 @@ SoftCart invokes the CCAuth program with a tab-delimited order. `pnpsoftcart.tpl
 ### Configuration notes
 
 - **Tabs, not spaces** in `pnpsoftcart.cfg` and `scstore.cfg`.
+- `publisher-password` is required. Every uncommented cfg key is sent on the Remote API POST (Perl and the compiled helpers). Get the value from PlugnPay Merchant Admin → Remote Client Password.
 - Paths may be relative or absolute; if the helper does not run, try the other style.
 - Optional `app-level` (1, 4, or 5) controls AVS approval (see PlugnPay integration docs).
 - `dontsndanymail` / `dontsndmail` suppress PlugnPay emails. The Perl sample config ships with `dontsndanymail` enabled. To use PlugnPay mail instead of SoftCart mail, comment out the `rcptmail.exe` line in `scstore.cfg`.
@@ -70,4 +72,12 @@ SoftCart_v5.0.x/
     winnt/      # pnpsoftcart.exe, SSLPostLib.DLL, cfg, tpl
     freebsd/    # pnpsftremote_bsd411.exe, cfg, tpl
     solaris/    # pnpsftcrt_solaris.exe, cfg, tpl
+  t/
+    publisher_password.t
+```
+
+Run Perl tests:
+
+```bash
+prove SoftCart_v5.0.x/t
 ```

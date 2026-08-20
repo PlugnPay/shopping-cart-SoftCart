@@ -17,9 +17,8 @@ $path_debug_file = "pnpdebug.txt";
 
 while (<STDIN>) {
   chop;
-  my ($key,$value) = split('\t');
-  $key =~ s/[^a-zA-Z0-9_\.\/\@:\-\~\?\&\=]//g;
-  $value =~ s/[^a-zA-Z0-9_\.\/\@:\-\~\?\&\=\ ]//g;
+  my ($key,$value) = split(/\t/, $_, 2);
+  ($key,$value) = &sanitize_pair($key,$value);
   $query{$key} = $value;
 }
 
@@ -27,9 +26,8 @@ open(CONFIG,$query{'config'}) || &return_error_response("Cannot Open Configurati
 while(<CONFIG>) {
   chop;
   if ((substr($_,0,1) ne "\;") && (substr($_,0,1) ne "\#") && ($_ ne "")) {
-    my ($key,$value) = split('\t');
-    $key =~ s/[^a-zA-Z0-9_\.\/\@:\-\~\?\&\=]//g;
-    $value =~ s/[^a-zA-Z0-9_\.\/\@:\-\~\?\&\=\ ]//g;
+    my ($key,$value) = split(/\t/, $_, 2);
+    ($key,$value) = &sanitize_pair($key,$value);
     $query{$key} = $value;
   }
 }
@@ -49,7 +47,11 @@ if ($pnpremote::query{'FinalStatus'} ne "badcard") {
 if ($mode eq "debug") {
   open (DEBUG,">$path_debug_file");
   foreach $key (sort keys %pnpremote::query) {
-    print DEBUG "$key:$pnpremote::query{$key}, ";
+    my $val = $pnpremote::query{$key};
+    if (($key eq "publisher-password") || ($key eq "card-number") || ($key eq "card-cvv")) {
+      $val = "[REDACTED]";
+    }
+    print DEBUG "$key:$val, ";
   }
   print DEBUG "\n";
   close(DEBUG);
@@ -70,4 +72,16 @@ sub return_error_response {
   my ($error) = @_;
   print "approved\tno\n";
   print "error\t$error\n";
+}
+
+sub sanitize_pair {
+  my ($key,$value) = @_;
+  $key =~ s/[^a-zA-Z0-9_\.\/\@:\-\~\?\&\=]//g;
+  $value = "" unless defined $value;
+  $value =~ s/[\r\n]//g;
+  # Keep Remote Client Password characters intact so the POST field matches Admin.
+  if ($key ne "publisher-password") {
+    $value =~ s/[^a-zA-Z0-9_\.\/\@:\-\~\?\&\=\ ]//g;
+  }
+  return ($key,$value);
 }

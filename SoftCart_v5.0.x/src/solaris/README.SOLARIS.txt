@@ -29,10 +29,12 @@ Instructions:
 		(ex. Notepad).  Change the "publisher-email" to 
 		where you wish the confirmation email from 
 		Plugnpay to be sent.  Now change the "publisher-name"
-		to your Plugnpay username.
+		to your Plugnpay username and "publisher-password"
+		to the Remote Client Password from Merchant Admin.
 
 		ex:
 		publisher-name	myusername
+		publisher-password	myremotepassword
 		publisher-email	me@myserver.com
                 easycart	1
 
