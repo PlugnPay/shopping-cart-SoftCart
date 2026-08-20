@@ -1,0 +1,94 @@
+====================================================
+PlugnPay Remote API Module
+Payment helper for Mercantec SoftCart 5.0
+====================================================
+
+***** IMPORTANT NOTES *****
+This module is provided "AS IS". Limited technical support assistance
+will be given to help diagnose/address problems with this module.
+
+This package registers a SoftCart CCAuth program so the cart collects
+card data on your storefront and authorizes via PlugnPay's Remote API
+(https://pay1.plugnpay.com/payment/pnpremote.cgi). Production stores
+must use HTTPS and follow PCI requirements for card data.
+
+Compatible with Mercantec SoftCart 5.0 (scstore.cfg / CCAuth* settings).
+***************************
+
+Choose the zip that matches the host:
+
+  softcart_5.0_perl_api_module.zip         Perl 5 + LWP (recommended when available)
+  softcart_5.0_winnt_api_module.zip        Windows NT compiled helper
+  softcart_5.0_freebsd411_api_module.zip   FreeBSD 4.11 compiled helper
+  softcart_5.0_solaris_api_module.zip      Solaris compiled helper
+
+The former Mindspring/Earthlink zip was identical to the Perl package.
+
+To Install:
+
+1. Download the zip for your OS from this folder
+   (or use the matching src/ tree in this repository).
+
+2. Copy all files from the zip into the SoftCart cgi-bin directory.
+
+     Perl:     pnpsoftcart.pl, pnpremote.pm, pnpsoftcart.cfg, pnpsoftcart.tpl
+     WinNT:    pnpsoftcart.exe, SSLPostLib.DLL, pnpsoftcart.cfg, pnpsoftcart.tpl
+     FreeBSD:  pnpsftremote_bsd411.exe, pnpsoftcart.cfg, pnpsoftcart.tpl
+     Solaris:  pnpsftcrt_solaris.exe, pnpsoftcart.cfg, pnpsoftcart.tpl
+
+3. Edit pnpsoftcart.cfg. Separate each key from its value with a TAB
+   (do not use spaces). Set:
+
+     publisher-name	<your PlugnPay username>
+     publisher-email	<merchant confirmation email>
+
+   Optional lines (uncomment as needed):
+     app-level          AVS approval level (1, 4, or 5)
+     dontsndanymail     disable all PlugnPay emails
+     dontsndmail        disable customer emails only
+     mode	debug     Windows NT test mode (comment out for production)
+
+   Comment a line by starting it with a semicolon (;).
+
+4. Open the store config file created by SoftCart (default scstore.cfg).
+   Add these three lines, using TABs and the real path to cgi-bin:
+
+     CCAuthProgram	./cgi-bin/<program from step 2>
+     CCAuthConfig	./cgi-bin/pnpsoftcart.cfg
+     CCAuthTemplate	./cgi-bin/pnpsoftcart.tpl
+
+   Examples:
+
+     Perl:     CCAuthProgram	./cgi-bin/pnpsoftcart.pl
+     WinNT:    CCAuthProgram	c:\www\cgi-bin\pnpsoftcart.exe
+     FreeBSD:  CCAuthProgram	./cgi-bin/pnpsftremote_bsd411.exe
+     Solaris:  CCAuthProgram	/www/cgi-bin/pnpsftcrt_solaris.exe
+
+   If similar CCAuth* lines already point at another processor
+   (for example CyberCash), comment them out or delete them.
+
+   Relative paths work on some hosts; others need absolute paths.
+   If the helper does not run, switch path style.
+
+5. Optional mail: SoftCart and PlugnPay can both email the customer
+   and merchant. To stop SoftCart mail and keep PlugnPay mail, comment
+   out the scstore.cfg line that contains rcptmail.exe.
+
+6. For Perl, edit the shebang on pnpsoftcart.pl / pnpremote.pm so it
+   matches Perl 5 on the server. pnpremote.pm 1.4 uses LWP::UserAgent
+   (not Net::SSLeay).
+
+See the package overview:
+  SoftCart_v5.0.x/README.md
+
+Original vendor notes:
+  src/perl/README.txt
+  src/winnt/README.txt
+  src/freebsd/README.txt
+  src/solaris/README.SOLARIS.txt
+
+Source (development):
+  src/perl/
+  src/winnt/
+  src/freebsd/
+  src/solaris/
